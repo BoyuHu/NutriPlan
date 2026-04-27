@@ -78,23 +78,23 @@ export function ProfileSetup({ onGenerate }: ProfileSetupProps) {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto pr-4 custom-scrollbar">
-      <div className="space-y-10 pb-20">
+    <div className="flex-1 overflow-visible md:overflow-y-auto md:pr-4 custom-scrollbar">
+      <div className="space-y-6 md:space-y-10 pb-32 md:pb-20">
         {/* Step 1: Goals (Multi-select) */}
         <section>
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-serif font-bold text-natural-primary flex items-center gap-2">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-4">
+            <h3 className="text-base md:text-lg font-serif font-bold text-natural-primary flex items-center gap-2">
               <span className="w-6 h-6 bg-natural-accent text-white rounded-full flex items-center justify-center text-xs font-sans">1</span>
               选择你的饮食目标 (可多选)
             </h3>
             <span className="text-[10px] text-natural-secondary bg-natural-border px-2 py-1 rounded">更精准的营养导向</span>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
             {goals.map((g) => (
               <button
                 key={g.title}
                 onClick={() => toggleOption("goals", g.title)}
-                className={`p-4 rounded-3xl text-left transition-all border-2 ${
+                className={`p-3 md:p-4 rounded-3xl text-left transition-all border-2 min-h-[118px] ${
                   profile.goals.includes(g.title)
                     ? "border-natural-accent bg-white shadow-md"
                     : "border-transparent bg-white/50 hover:border-natural-border"
@@ -112,12 +112,12 @@ export function ProfileSetup({ onGenerate }: ProfileSetupProps) {
         </section>
 
         {/* Step 2: Location & Basic Bio */}
-        <section className="bg-white/40 p-6 rounded-[32px] border border-natural-border">
+        <section className="bg-white/40 p-4 md:p-6 rounded-[28px] md:rounded-[32px] border border-natural-border">
           <div className="flex items-center gap-2 mb-6">
              <span className="w-6 h-6 bg-natural-primary text-white rounded-full flex items-center justify-center text-xs font-sans">2</span>
              <h3 className="text-lg font-serif font-bold text-natural-primary">基础信息与地理位置</h3>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
             <div className="space-y-2">
               <label className="text-[11px] font-bold text-natural-secondary uppercase tracking-wider">所在城市</label>
               <input 
@@ -156,12 +156,12 @@ export function ProfileSetup({ onGenerate }: ProfileSetupProps) {
           </div>
         </section>
 
-        <section className="bg-white/60 p-6 rounded-[32px] border border-natural-border">
+        <section className="bg-white/60 p-4 md:p-6 rounded-[28px] md:rounded-[32px] border border-natural-border">
           <div className="flex items-center gap-2 mb-6">
              <span className="w-6 h-6 bg-natural-accent text-white rounded-full flex items-center justify-center text-xs font-sans">3</span>
              <h3 className="text-lg font-serif font-bold text-natural-primary">计划边界确认</h3>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             {[
               { label: "使用场景", key: "planMode", options: ["上班族备餐", "轻松家常", "健身训练周"] },
               { label: "每周预算", key: "budget", options: ["节省", "适中", "高品质"] },
@@ -186,16 +186,16 @@ export function ProfileSetup({ onGenerate }: ProfileSetupProps) {
         </section>
 
         {/* Step 4: Food Preferences */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
             {categories.map((cat) => (
-                <section key={cat.label} className="bg-white/30 p-6 rounded-[32px] border border-dotted border-natural-border">
+                <section key={cat.label} className="bg-white/30 p-4 md:p-6 rounded-[28px] md:rounded-[32px] border border-dotted border-natural-border">
                     <h3 className="text-md font-serif font-bold text-natural-primary mb-4">{cat.label}</h3>
                     <div className="flex flex-wrap gap-2">
                         {cat.options.map((opt) => (
                         <button
                             key={opt}
                             onClick={() => toggleOption(cat.key, opt)}
-                            className={`px-4 py-2 rounded-2xl text-xs transition-all border ${
+                            className={`px-4 py-2.5 rounded-2xl text-xs transition-all border ${
                                 (profile as any)[cat.key].includes(opt)
                                     ? "bg-natural-accent text-white border-natural-accent shadow-sm"
                                     : "bg-white text-natural-secondary border-natural-border hover:border-natural-accent/40 shadow-sm"
@@ -210,7 +210,7 @@ export function ProfileSetup({ onGenerate }: ProfileSetupProps) {
         </div>
 
         {/* Step 5: Special Instructions */}
-        <section className="bg-natural-primary text-white p-8 rounded-[40px] shadow-xl">
+        <section className="bg-natural-primary text-white p-5 md:p-8 rounded-[30px] md:rounded-[40px] shadow-xl">
             <h3 className="text-xl font-serif mb-6 flex items-center gap-3">
                 <Info className="w-5 h-5 text-natural-muted" />
                 个性化黑白名单与备注
@@ -264,10 +264,10 @@ export function ProfileSetup({ onGenerate }: ProfileSetupProps) {
         </section>
 
         {/* Action Bar */}
-        <div className="sticky bottom-0 bg-natural-bg/90 backdrop-blur-md py-6 flex justify-center border-t border-natural-border/30">
+        <div className="sticky bottom-24 md:bottom-0 bg-natural-bg/90 backdrop-blur-md py-4 md:py-6 flex justify-center border-t border-natural-border/30">
             <button
                 onClick={() => handleSaveAndGenerate(profile)}
-                className="bg-natural-accent text-white px-12 py-5 rounded-[32px] font-bold flex items-center gap-4 shadow-2xl hover:shadow-natural-accent/20 transition-all hover:scale-105 active:scale-95 group"
+                className="w-full md:w-auto bg-natural-accent text-white px-6 md:px-12 py-4 md:py-5 rounded-[26px] md:rounded-[32px] font-bold flex items-center justify-center gap-3 md:gap-4 shadow-2xl hover:shadow-natural-accent/20 transition-all md:hover:scale-105 active:scale-95 group text-sm md:text-base"
             >
                 <Sparkles className="w-5 h-5 text-natural-muted" />
                 生成我的专属营养周计划

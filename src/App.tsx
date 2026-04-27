@@ -6,7 +6,7 @@ import { ShoppingListView } from "./components/ShoppingListView";
 import { WeeklyPlan, UserProfile } from "./types";
 import { generateWeeklyPlan } from "./services/gemini";
 import { motion, AnimatePresence } from "motion/react";
-import { CheckCircle2, Copy, Share2, Sparkles } from "lucide-react";
+import { CheckCircle2, Copy, Home, Share2, ShoppingBag, Sparkles, User } from "lucide-react";
 import { Avatar } from "./components/Avatar";
 
 const SHARE_PREFIX = "#nutriplan=";
@@ -146,7 +146,7 @@ export default function App() {
   };
 
   return (
-    <div className="flex bg-natural-bg text-natural-text h-screen w-full overflow-hidden font-sans">
+    <div className="flex flex-col md:flex-row bg-natural-bg text-natural-text min-h-dvh md:h-screen w-full overflow-y-auto md:overflow-hidden font-sans">
       <Sidebar 
         activeView={activeView} 
         onViewChange={setActiveView} 
@@ -154,7 +154,28 @@ export default function App() {
         onAvatarChange={handleAvatarChange}
       />
 
-      <main className="flex-1 p-8 flex flex-col gap-6 overflow-hidden relative">
+      <main className="flex-1 px-4 pt-4 pb-32 md:p-8 flex flex-col gap-4 md:gap-6 overflow-visible md:overflow-hidden relative">
+        <header className="md:hidden flex items-center justify-between gap-3">
+          <button
+            onClick={() => setActiveView(plan ? "dashboard" : "onboarding")}
+            className="w-12 h-12 rounded-2xl bg-natural-primary text-white flex items-center justify-center shadow-sm"
+            aria-label="返回首页"
+          >
+            <span className="text-2xl">🍙</span>
+          </button>
+          <div className="min-w-0 flex-1">
+            <p className="text-[10px] uppercase tracking-[0.24em] text-natural-secondary font-black">NutriButler</p>
+            <h1 className="font-serif text-xl font-bold text-natural-primary leading-tight truncate">元气管家</h1>
+          </div>
+          <button
+            onClick={() => setShowButlerInput(true)}
+            className="w-12 h-12 rounded-2xl overflow-hidden border border-natural-border bg-white shadow-sm"
+            aria-label="打开管家反馈"
+          >
+            {renderActiveAvatar()}
+          </button>
+        </header>
+
         <AnimatePresence mode="wait">
           {activeView === "onboarding" ? (
             <motion.div
@@ -164,12 +185,12 @@ export default function App() {
               exit={{ opacity: 0, y: -20 }}
               className="flex-1 flex flex-col min-h-0"
             >
-              <div className="mb-8 flex justify-between items-center">
+              <div className="mb-5 md:mb-8 flex flex-col md:flex-row md:justify-between md:items-center gap-3">
                 <div>
-                  <h1 className="text-4xl font-serif font-bold text-natural-primary">营养定制面板</h1>
+                  <h1 className="text-3xl md:text-4xl font-serif font-bold text-natural-primary">营养定制面板</h1>
                   <p className="text-natural-secondary text-sm">简单勾选，即可生成符合你生活习惯的专业食谱。</p>
                 </div>
-                <div className="flex items-center gap-2 bg-white/50 px-4 py-2 rounded-2xl border border-natural-border shadow-sm">
+                <div className="w-fit flex items-center gap-2 bg-white/50 px-4 py-2 rounded-2xl border border-natural-border shadow-sm">
                   <Sparkles className="w-4 h-4 text-natural-accent animate-pulse" />
                   <span className="text-xs font-semibold text-natural-accent">5秒内极速生成</span>
                 </div>
@@ -193,7 +214,7 @@ export default function App() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              className="flex-1 flex gap-6 min-h-0"
+              className="flex-1 flex flex-col xl:flex-row gap-6 min-h-0"
             >
               <DashboardView
                 plan={plan}
@@ -298,7 +319,7 @@ export default function App() {
         )}
 
         <footer 
-          className={`bg-white/95 backdrop-blur-md border border-white/50 rounded-[40px] p-6 flex items-center justify-between mt-auto transition-all shadow-[0_20px_60px_rgba(42,56,47,0.08)]`}
+          className={`hidden md:flex bg-white/95 backdrop-blur-md border border-white/50 rounded-[40px] p-6 items-center justify-between mt-auto transition-all shadow-[0_20px_60px_rgba(42,56,47,0.08)]`}
         >
           <div className="flex items-center gap-6">
             <div 
@@ -345,6 +366,31 @@ export default function App() {
               )}
           </div>
         </footer>
+
+        <div className="md:hidden fixed left-4 right-4 bottom-24 z-40 flex gap-3">
+          <button
+            onClick={() => setShowButlerInput(true)}
+            className="flex-1 h-14 rounded-2xl bg-white/95 border border-white shadow-xl flex items-center gap-3 px-3 text-left"
+          >
+            <div className="w-10 h-10 rounded-xl overflow-hidden border border-natural-border">{renderActiveAvatar()}</div>
+            <div className="min-w-0">
+              <p className="text-[10px] font-black tracking-[0.16em] text-natural-primary uppercase">TALK</p>
+              <p className="text-[11px] text-natural-secondary truncate">反馈口味或调整计划</p>
+            </div>
+          </button>
+          {plan && (
+            <button
+              onClick={handleShare}
+              data-testid="mobile-share-plan-button"
+              className="w-14 h-14 rounded-2xl bg-natural-primary text-white shadow-xl flex items-center justify-center"
+              aria-label="分享计划"
+            >
+              <Share2 className="w-5 h-5" />
+            </button>
+          )}
+        </div>
+
+        <MobileNav activeView={activeView} onViewChange={setActiveView} hasPlan={Boolean(plan)} />
 
         {showSharePanel && (
           <div className="fixed inset-0 bg-natural-primary/40 backdrop-blur-md flex items-center justify-center z-[120] px-4">
@@ -393,5 +439,37 @@ export default function App() {
         )}
       </main>
     </div>
+  );
+}
+
+function MobileNav({ activeView, onViewChange, hasPlan }: { activeView: string; onViewChange: (view: string) => void; hasPlan: boolean }) {
+  const items = [
+    { id: "dashboard", label: "计划", icon: Home, disabled: !hasPlan },
+    { id: "shopping", label: "采购", icon: ShoppingBag, disabled: !hasPlan },
+    { id: "onboarding", label: "档案", icon: User, disabled: false },
+  ];
+
+  return (
+    <nav className="md:hidden fixed left-0 right-0 bottom-0 z-50 px-4 pb-[max(env(safe-area-inset-bottom),12px)] pt-3 bg-natural-bg/90 backdrop-blur-xl border-t border-natural-border/70">
+      <div className="grid grid-cols-3 gap-2 bg-white rounded-[28px] p-2 shadow-[0_18px_50px_rgba(42,56,47,0.14)] border border-white">
+        {items.map((item) => {
+          const Icon = item.icon;
+          const active = activeView === item.id;
+          return (
+            <button
+              key={item.id}
+              disabled={item.disabled}
+              onClick={() => onViewChange(item.id)}
+              className={`h-14 rounded-2xl flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition-all ${
+                active ? "bg-natural-primary text-white shadow-md" : "text-natural-secondary disabled:opacity-35"
+              }`}
+            >
+              <Icon className="w-5 h-5" />
+              {item.label}
+            </button>
+          );
+        })}
+      </div>
+    </nav>
   );
 }

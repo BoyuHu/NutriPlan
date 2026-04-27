@@ -25,7 +25,7 @@ export function Sidebar({ activeView, onViewChange, avatar, onAvatarChange }: Si
   }, [showAvatarPicker]);
 
   return (
-    <nav className="w-20 bg-natural-primary flex flex-col items-center py-8 text-white/70 relative z-50">
+    <nav className="hidden md:flex w-20 bg-natural-primary flex-col items-center py-8 text-white/70 relative z-50">
       {/* Top Brand Logo */}
       <div className="mb-12 flex flex-col items-center gap-1 group cursor-pointer" onClick={() => onViewChange("dashboard")}>
         <div className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center shadow-lg group-hover:rotate-12 transition-transform relative overflow-hidden">
