@@ -1,0 +1,6 @@
+{
+  "name": "NutriPlan",
+  "description": "个性化营养规划助手，根据你的健康目标、饮食习惯和偏好，生成营养均衡、简单易做的食谱和购物清单。",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
